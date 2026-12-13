@@ -126,6 +126,7 @@ import openfl.display._internal.stats.DrawCallContext;
 @:access(openfl.display.DisplayObjectShader)
 @:access(openfl.display.Graphics)
 @:access(openfl.display.Shader)
+@:access(openfl.display.SimpleButton)
 @:access(openfl.filters.BitmapFilter)
 @:access(openfl.geom.ColorTransform)
 @:access(openfl.geom.Matrix)
@@ -3274,6 +3275,11 @@ class BitmapData implements IBitmapDrawable
 			{
 				return true;
 			}
+		}
+
+		if (displayObject.__drawableType == SIMPLE_BUTTON)
+		{
+			return __displayObjectRequiresRTTDepthStencil((cast displayObject : SimpleButton).__currentState);
 		}
 
 		var children = displayObject.__children;
