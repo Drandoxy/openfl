@@ -507,7 +507,7 @@ class Context3DTest extends Test
 
 		if (context3D != null)
 		{
-			var texture = context3D.createRectangleTexture(64, 64, BGRA, true);
+			var texture = context3D.createRectangleTexture(64, 64, BGRA, false);
 
 			context3D.setRenderToTexture(texture, false);
 			context3D.clear(0, 0, 0, 0);
