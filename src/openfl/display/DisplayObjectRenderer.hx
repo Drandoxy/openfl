@@ -30,10 +30,8 @@ import lime.graphics.RenderContextType;
 @:access(openfl.display.BitmapData)
 @:access(openfl.display.DisplayObject)
 @:access(openfl.display.Graphics)
-@:access(openfl.display.Stage)
 @:access(openfl.display.Tilemap)
 @:access(openfl.display3D.Context3D)
-@:access(openfl.display3D.textures.TextureBase)
 @:access(openfl.events.RenderEvent)
 @:access(openfl.filters.BitmapFilter)
 @:access(openfl.geom.ColorTransform)
@@ -625,14 +623,6 @@ class DisplayObjectRenderer extends EventDispatcher
 							filterHeight);
 					}
 
-					if (renderer.__type == OPENGL
-						&& displayObject.__cacheBitmapData.__texture != null
-						&& __hasMaskedDescendant(displayObject)
-						&& __isOnMouseOverPath(displayObject))
-					{
-						displayObject.__cacheBitmapData.__texture.__disposeDepthStencil();
-					}
-
 					if (needsFill)
 					{
 						rect.setTo(0, 0, filterWidth, filterHeight);
@@ -1207,52 +1197,6 @@ class DisplayObjectRenderer extends EventDispatcher
 		{
 			bitmapData.__fillRect(bitmapData.rect, color, allowFramebuffer);
 		}
-	}
-
-	@:noCompletion private static function __hasMaskedDescendant(displayObject:DisplayObject):Bool
-	{
-		if (displayObject == null) return false;
-		if (displayObject.__mask != null || displayObject.__isMask) return true;
-
-		var children = displayObject.__children;
-		if (children == null) return false;
-
-		for (child in children)
-		{
-			if (child != null && __hasMaskedDescendant(child))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	@:noCompletion private static function __isOnMouseOverPath(displayObject:DisplayObject):Bool
-	{
-		if (displayObject == null || displayObject.stage == null || displayObject.stage.__mouseOverTarget == null)
-		{
-			return false;
-		}
-
-		var hovered:DisplayObject = cast displayObject.stage.__mouseOverTarget;
-		while (hovered != null)
-		{
-			var current = displayObject;
-			while (current != null)
-			{
-				if (current == hovered)
-				{
-					return true;
-				}
-
-				current = current.__renderParent != null ? current.__renderParent : current.parent;
-			}
-
-			hovered = hovered.parent;
-		}
-
-		return false;
 	}
 
 	#if (haxe_ver >= 4.2)
